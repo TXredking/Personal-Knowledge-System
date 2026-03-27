@@ -23,6 +23,7 @@ pnpm-debug.log*
 # =========================
 bin/
 obj/
+appsettings.Development.json
 *.user
 *.suo
 *.userosscache
