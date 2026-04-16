@@ -33,3 +33,5 @@ app.UseHttpsRedirection();
 app.MapGet("/", () => "API is running");
 
 app.Run();
+
+public partial class Program { }
