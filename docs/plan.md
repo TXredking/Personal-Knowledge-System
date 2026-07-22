@@ -15,47 +15,51 @@ Already completed.
 - [x] Add `/health` endpoint
 - [x] Configure CORS policy for client-side fetching
 
-### Milestone 1: Ingest And Store
+### Milestone 1: Ingest And Store ✅
 
-- Create `POST /ingest`
-- Validate URL/text requests
-- Fetch URL HTML
-- Extract readable text
-- Normalize pasted text
-- Store document metadata and raw content
+Completed. The API accepts URL and pasted-text ingestion requests, validates input, extracts or normalizes content, stores a `Document` row, and returns a real document ID.
+
+- [x] Create `POST /ingest`
+- [x] Validate URL/text requests
+- [x] Fetch URL HTML
+- [x] Extract readable text
+- [x] Normalize pasted text
+- [x] Store document metadata and raw content
 
 ### Milestone 2: Process Documents
 
-- Add document statuses
-- Add chunk model/table
-- Add processing service
-- Store chunks
-- Add document listing/status endpoints
+- [ ] Add document statuses
+- [ ] Add chunk model/table
+- [ ] Add processing service
+- [ ] Store chunks
+- [ ] Add document listing/status endpoints
 
 ### Milestone 3: Retrieve Context
 
-- Add retrieval service
-- Start with keyword search if needed
-- Add embeddings when ready
-- Return top chunks for a question
+- [ ] Add retrieval service
+- [ ] Start with keyword search if needed
+- [ ] Add embeddings when ready
+- [ ] Return top chunks for a question
 
 ### Milestone 4: Generate Answers
 
-- Add query endpoint
-- Add LLM service
-- Prompt with retrieved chunks
-- Return answer plus sources
+- [ ] Add query endpoint
+- [ ] Add LLM service
+- [ ] Prompt with retrieved chunks
+- [ ] Return answer plus sources
 
 ### Milestone 5: Usability And Infra
 
-- Add simple UI or polish Swagger flow
-- Add background processing if not already added
-- Add retry/failure handling
-- Add basic tests
+- [ ] Add simple UI or polish Swagger flow
+- [ ] Add background processing if not already added
+- [ ] Add retry/failure handling
+- [x] Add basic tests
 
 ---
 
-## Phase 1: Ingestion
+## Phase 1: Ingestion ✅
+
+Phase 1 is complete in the current codebase. The detailed notes below are retained as implementation reference.
 
 ### Goal
 
@@ -86,7 +90,7 @@ Break the ingestion work into four small chunks:
   - raw text/content
   - status
 
-### 1. Create `POST /ingest` Endpoint Stub
+### 1. Create `POST /ingest` Endpoint Stub ✅
 
 **Trello Card:** Create `POST /ingest` endpoint stub
 Done = endpoint accepts JSON and returns placeholder success response.
@@ -149,7 +153,7 @@ app.MapPost("/ingest", (IngestRequest request) =>
 
 ---
 
-### 2. Add URL/Text Input Validation
+### 2. Add URL/Text Input Validation ✅
 
 **Trello Card:** Validate ingest request input
 Done = invalid URL/text requests return `400` with useful message.
@@ -221,7 +225,7 @@ app.MapPost("/ingest", (IngestRequest request) =>
 
 ---
 
-### 3. Add URL Fetch Handling
+### 3. Add URL Fetch Handling ✅
 
 **Trello Card:** Fetch HTML from submitted URL
 Done = backend can retrieve raw HTML from a valid URL.
@@ -292,7 +296,7 @@ app.MapPost("/ingest", async (IngestRequest request, IHttpClientFactory httpClie
 
 ---
 
-### 4. Extract Text From HTML
+### 4. Extract Text From HTML ✅
 
 **Trello Card:** Extract readable text from HTML response
 Done = HTML becomes cleaned text string.
@@ -372,7 +376,7 @@ return Results.Ok(new
 
 ---
 
-### 5. Add Text Input Option
+### 5. Add Text Input Option ✅
 
 **Trello Card:** Handle pasted text ingestion path
 Done = pasted text is normalized and returns same output shape as URL flow.
@@ -410,7 +414,7 @@ if (request.Type.Trim().ToLowerInvariant() == "text")
 
 ---
 
-### 6. Save Raw Content To DB
+### 6. Save Raw Content To DB ✅
 
 **Trello Card:** Save ingested document record to database
 Done = ingest creates a document row with source metadata and raw content.

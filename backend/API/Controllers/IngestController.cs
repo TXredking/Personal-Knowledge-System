@@ -13,6 +13,7 @@ public class IngestController(AppDbContext db, IngestionService ingestion) : Con
     [HttpPost]
     public async Task<IActionResult> Post([FromBody] IngestRequest request)
     {
+        // Keep validation at the API boundary so bad input never reaches storage.
         var error = Validate(request);
         if (error is not null)
             return BadRequest(new { error });
@@ -27,6 +28,7 @@ public class IngestController(AppDbContext db, IngestionService ingestion) : Con
             try
             {
                 sourceUrl = request.Url!;
+                // URL ingestion converts a web page into the raw text this system will process later.
                 (rawContent, title) = await ingestion.FetchUrlAsync(sourceUrl);
             }
             catch (Exception ex)
@@ -36,10 +38,13 @@ public class IngestController(AppDbContext db, IngestionService ingestion) : Con
         }
         else
         {
+            // Pasted text is already user-provided content, so it only needs basic cleanup for now.
             rawContent = ingestion.NormalizeText(request.Text!);
             title = "Pasted Text";
         }
 
+        // At this stage "ingested" means the source was accepted, normalized, and saved.
+        // Later processing will split this raw content into searchable chunks.
         var document = new Document
         {
             SourceType = type,
@@ -62,6 +67,7 @@ public class IngestController(AppDbContext db, IngestionService ingestion) : Con
 
     private static string? Validate(IngestRequest request)
     {
+        // The first prototype intentionally supports only URL and pasted text inputs.
         if (string.IsNullOrWhiteSpace(request.Type))
             return "Type is required.";
 

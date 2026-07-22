@@ -11,6 +11,7 @@ internal static class HtmlExtractor
         var doc = new HtmlDocument();
         doc.LoadHtml(html);
 
+        // Script and style content is useful to browsers, but noise for knowledge retrieval.
         var nodes = doc.DocumentNode.SelectNodes("//script|//style");
         if (nodes != null)
             foreach (var node in nodes)
@@ -18,6 +19,8 @@ internal static class HtmlExtractor
 
         var text = doc.DocumentNode.InnerText;
         text = WebUtility.HtmlDecode(text);
+
+        // Collapse page layout whitespace into normal prose-like spacing.
         return Regex.Replace(text, @"\s+", " ").Trim();
     }
 
